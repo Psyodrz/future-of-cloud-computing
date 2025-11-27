@@ -155,7 +155,7 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
-          <button id="btn-repo" class="btn-secondary desktop-only">View Repo</button>
+          <a href="https://github.com/Psyodrz/future-of-cloud-computing" target="_blank" class="btn-secondary desktop-only" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">View Repo</a>
           <button id="mobile-menu-btn" aria-label="Menu" class="icon-btn">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -487,24 +487,7 @@
         </div>
       </div>
 
-      <div id="repo-modal-overlay" class="modal-overlay hidden">
-        <div class="modal" role="dialog" aria-modal="true">
-          <button class="close-modal" aria-label="Close">&times;</button>
-          <h2>Repository</h2>
-          <p>The repository URL is not configured yet.</p>
-          <p>
-            To set it up, please clone the project and push to your git
-            provider.
-          </p>
-          <div class="code-block">
-            git init<br />
-            git add .<br />
-            git commit -m "Initial commit"<br />
-            git remote add origin &lt;your-url&gt;<br />
-            git push -u origin main
-          </div>
-        </div>
-      </div>
+
 
       <!-- Resource Content Modal -->
       <div id="resource-modal-overlay" class="modal-overlay hidden">

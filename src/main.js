@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   setupModal('btn-start-project', 'modal-overlay');
-  setupModal('btn-repo', 'repo-modal-overlay');
+
 
   // Handle Project Form Submit
   const projectForm = document.getElementById('project-form');
