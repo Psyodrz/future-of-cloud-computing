@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy - Future of Cloud Computing</title>
+    <link rel="stylesheet" href="/src/style.css">
+    <script>
+      (function () {
+        const root = document.documentElement;
+        const THEME_KEY = "site-theme";
+        const apply = (t) => root.setAttribute("data-theme", t);
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved) apply(saved);
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) apply("dark");
+        else apply("light");
+      })();
+    </script>
+    <style>
+        .legal-content { padding: 8rem 0; max-width: 800px; margin: 0 auto; }
+        .legal-content h1 { font-size: 3rem; margin-bottom: 2rem; }
+        .legal-content h2 { font-size: 1.8rem; margin-top: 2rem; margin-bottom: 1rem; color: var(--text); }
+        .legal-content p { margin-bottom: 1rem; line-height: 1.8; color: var(--muted); }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--electric-blue); font-weight: 600; margin-bottom: 2rem; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <nav class="navbar">
+        <a href="/" class="logo">Cloud<span class="highlight">Future</span></a>
+      </nav>
+
+      <main>
+        <section class="legal-content">
+            <div class="container">
+                <a href="/" class="back-link">&larr; Back to Home</a>
+                <h1>Privacy Policy</h1>
+                <p>Last updated: November 27, 2025</p>
+
+                <h2>1. Introduction</h2>
+                <p>Welcome to CloudFuture. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website and tell you about your privacy rights and how the law protects you.</p>
+
+                <h2>2. Data We Collect</h2>
+                <p>We may collect, use, store and transfer different kinds of personal data about you which we have grouped together follows: Identity Data, Contact Data, Technical Data, and Usage Data.</p>
+
+                <h2>3. How We Use Your Data</h2>
+                <p>We will only use your personal data when the law allows us to. Most commonly, we will use your personal data in the following circumstances: Where we need to perform the contract we are about to enter into or have entered into with you.</p>
+
+                <h2>4. Data Security</h2>
+                <p>We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorized way, altered or disclosed.</p>
+
+                <h2>5. Contact Us</h2>
+                <p>If you have any questions about this privacy policy or our privacy practices, please contact us at privacy@cloudfuture.demo.</p>
+            </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Future of Cloud Computing. All rights reserved.</p>
+            </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

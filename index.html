@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Future of Cloud Computing</title>
+    <meta
+      name="description"
+      content="Explore the future of cloud computing: trends, use cases, and technologies shaping the digital horizon."
+    />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cloudfuture.demo/" />
+    <meta property="og:title" content="Future of Cloud Computing" />
+    <meta property="og:description" content="Discover the technologies shaping the digital sky. Edge AI, Serverless, and Quantum Computing." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://cloudfuture.demo/" />
+    <meta property="twitter:title" content="Future of Cloud Computing" />
+    <meta property="twitter:description" content="Discover the technologies shaping the digital sky. Edge AI, Serverless, and Quantum Computing." />
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop" />
+    <script>
+      // Theme toggle: persistent + respects OS
+      (function () {
+        const root = document.documentElement;
+        const THEME_KEY = "site-theme";
+        const apply = (t) => root.setAttribute("data-theme", t);
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved) apply(saved);
+        else if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        )
+          apply("dark");
+        else apply("light");
+
+        window.toggleTheme = () => {
+          const cur =
+            root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+          const next = cur === "dark" ? "light" : "dark";
+          apply(next);
+          localStorage.setItem(THEME_KEY, next);
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Creative Sidebar (Hidden by default) -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+              <img src="/logo.png" alt="CloudFuture Logo" class="logo-img" />
+              Cloud<span class="highlight">Future</span>
+            </div>
+            <button id="close-sidebar" aria-label="Close Menu" class="icon-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#hero" class="sidebar-link">
+                <span class="icon">🏠</span> <span class="label">Home</span>
+            </a>
+            <a href="#about" class="sidebar-link">
+                <span class="icon">🔮</span> <span class="label">About</span>
+            </a>
+            <a href="#trends" class="sidebar-link">
+                <span class="icon">📈</span> <span class="label">Trends</span>
+            </a>
+            <a href="#simulator" class="sidebar-link">
+                <span class="icon">🧮</span> <span class="label">Simulator</span>
+            </a>
+            <a href="#live-feed" class="sidebar-link">
+                <span class="icon">📟</span> <span class="label">Terminal</span>
+            </a>
+            <a href="#use-cases" class="sidebar-link">
+                <span class="icon">💡</span> <span class="label">Use Cases</span>
+            </a>
+            <a href="#tech" class="sidebar-link">
+                <span class="icon">🛠️</span> <span class="label">Tech Stack</span>
+            </a>
+            <a href="#quiz" class="sidebar-link">
+                <span class="icon">🧩</span> <span class="label">Quiz</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-status">
+                <div class="status-indicator online"></div>
+                <span>Guest User</span>
+            </div>
+        </div>
+      </aside>
+      <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+      <nav class="navbar">
+        <div class="logo">
+          <img src="/logo.png" alt="CloudFuture Logo" class="logo-img" />
+          Cloud<span class="highlight">Future</span>
+        </div>
+        <div class="nav-links">
+          <a href="#trends" class="nav-link">Trends</a>
+          <a href="#simulator" class="nav-link">Sim</a>
+          <a href="#use-cases" class="nav-link">Use Cases</a>
+          <a href="#tech" class="nav-link">Tech</a>
+          <a href="#quiz" class="nav-link">Quiz</a>
+        </div>
+        <div class="nav-actions">
+          <button id="btn-share" aria-label="Share Link" class="icon-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            </button>
+          <button
+            id="theme-toggle"
+            aria-label="Toggle Dark Mode"
+            class="icon-btn"
+          >
+            <!-- Sun Icon -->
+            <svg
+              class="icon-sun"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <!-- Moon Icon -->
+            <svg
+              class="icon-moon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button id="btn-repo" class="btn-secondary desktop-only">View Repo</button>
+          <button id="mobile-menu-btn" aria-label="Menu" class="icon-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-content reveal-on-scroll">
+                <h1>The Future of <br><span class="text-gradient">Cloud Computing</span></h1>
+                <p class="hero-subtitle">Scalable. Intelligent. Ubiquitous. Discover the technologies shaping the digital horizon.</p>
+                <div class="hero-actions">
+                    <button id="btn-start-project" class="btn-primary">Start Project</button>
+                    <a href="#quiz" class="btn-outline" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">Challenge Yourself</a>
+                </div>
+            </div>
+            <div class="hero-visual reveal-on-scroll" style="transition-delay: 200ms;">
+                <!-- Replaced CSS Cloud with Three.js Container -->
+                <div id="three-container" class="three-container"></div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section reveal-on-scroll">
+            <div class="container">
+                <h2>About the Future</h2>
+                <p>Cloud computing is evolving beyond simple storage and compute. It is becoming the fabric of reality, weaving together Edge AI, Quantum Computing, and Serverless architectures to create a seamless digital experience.</p>
+            </div>
+        </section>
+
+        <!-- New Section: Cloud Simulator -->
+        <section id="simulator" class="content-section">
+            <div class="container">
+                <h2 class="reveal-on-scroll">Cloud Cost Simulator</h2>
+                <div class="simulator-card reveal-on-scroll">
+                    <div class="sim-controls">
+                        <div class="control-group">
+                            <label>Server Nodes: <span id="node-count-val">50</span></label>
+                            <input type="range" id="node-count" min="10" max="500" value="50">
+                        </div>
+                        <div class="control-group">
+                            <label>Data Throughput (TB/mo): <span id="data-val">100</span></label>
+                            <input type="range" id="data-throughput" min="10" max="1000" value="100">
+                        </div>
+                        <div class="control-group">
+                            <label>AI Optimization Level</label>
+                            <div class="toggle-group">
+                                <button class="btn-toggle active" data-level="0">None</button>
+                                <button class="btn-toggle" data-level="0.3">Basic</button>
+                                <button class="btn-toggle" data-level="0.6">Advanced</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sim-results">
+                        <div class="result-item">
+                            <span class="label">Estimated Cost</span>
+                            <span class="value" id="cost-val">$12,500</span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="label">Savings with AI</span>
+                            <span class="value" id="savings-val">$0</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="efficiency-bar" style="width: 0%"></div>
+                            <span class="progress-label">Efficiency Score</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Live Terminal -->
+        <section id="live-feed" class="content-section alt-bg">
+            <div class="container">
+                <h2 class="reveal-on-scroll">Live System Status</h2>
+                <div class="terminal-window reveal-on-scroll">
+                    <div class="terminal-header">
+                        <div class="dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="title">cloud_daemon.exe - Connected</span>
+                    </div>
+                    <div class="terminal-body" id="terminal-output">
+                        <div class="line"><span class="timestamp">[21:43:01]</span> <span class="cmd">Initializing quantum uplink...</span></div>
+                        <div class="line"><span class="timestamp">[21:43:02]</span> <span class="success">Uplink established. Latency: 0.4ms</span></div>
+                        <div class="line"><span class="timestamp">[21:43:03]</span> <span class="info">Syncing edge nodes [142/500]...</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="trends" class="content-section">
+            <div class="container">
+                <h2 class="reveal-on-scroll">Key Trends</h2>
+                <div class="card-grid">
+                    <div class="card reveal-on-scroll" style="transition-delay: 100ms;">
+                        <div class="card-icon">⚡</div>
+                        <h3>Edge Computing</h3>
+                        <p>Processing data closer to the source for ultra-low latency and real-time intelligence.</p>
+                    </div>
+                    <div class="card reveal-on-scroll" style="transition-delay: 200ms;">
+                        <div class="card-icon">🚀</div>
+                        <h3>Serverless 2.0</h3>
+                        <p>Stateful serverless architectures enabling complex, event-driven applications without ops.</p>
+                    </div>
+                    <div class="card reveal-on-scroll" style="transition-delay: 300ms;">
+                        <div class="card-icon">🤖</div>
+                        <h3>AI-Driven Ops</h3>
+                        <p>Autonomous infrastructure management that self-heals and optimizes for cost and performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="use-cases" class="content-section alt-bg">
+            <div class="container">
+                <h2 class="reveal-on-scroll">Use Cases</h2>
+                <div class="card-grid">
+                    <div class="card project-card reveal-on-scroll" style="transition-delay: 100ms;">
+                        <h3>Smart Cities</h3>
+                        <p>Interconnected IoT grids managed by distributed cloud nodes.</p>
+                        <button class="btn-text">Learn more &rarr;</button>
+                    </div>
+                    <div class="card project-card reveal-on-scroll" style="transition-delay: 200ms;">
+                        <h3>Telemedicine</h3>
+                        <p>Real-time remote surgery powered by 5G and Edge Cloud.</p>
+                        <button class="btn-text">Learn more &rarr;</button>
+                    </div>
+                    <div class="card project-card reveal-on-scroll" style="transition-delay: 300ms;">
+                        <h3>Immersive Gaming</h3>
+                        <p>Cloud-rendered metaverses accessible from any device.</p>
+                        <button class="btn-text">Learn more &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech" class="content-section">
+            <div class="container">
+                <h2 class="reveal-on-scroll">Technologies</h2>
+                <div class="tech-stack reveal-on-scroll">
+                    <span class="pill">Kubernetes</span>
+                    <span class="pill">WASM</span>
+                    <span class="pill">Terraform</span>
+                    <span class="pill">GraphQL</span>
+                    <span class="pill">gRPC</span>
+                    <span class="pill">Prometheus</span>
+                </div>
+                <div class="chart-container reveal-on-scroll">
+                    <h3>Cloud Spend Projection</h3>
+                    <div class="chart-controls">
+                        <button class="btn-sm active" data-dataset="spend">Global Spend</button>
+                        <button class="btn-sm" data-dataset="growth">YoY Growth</button>
+                    </div>
+                    <div class="chart-placeholder" id="chart-canvas">
+                        <!-- Canvas or simple CSS chart would go here. Using CSS bars for simplicity and performance -->
+                        <div class="bar-chart">
+                            <div class="bar" style="--h: 40%;" data-label="2023"></div>
+                            <div class="bar" style="--h: 55%;" data-label="2024"></div>
+                            <div class="bar" style="--h: 75%;" data-label="2025"></div>
+                            <div class="bar" style="--h: 90%;" data-label="2026"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="content-section alt-bg">
+            <div class="container">
+                <h2 class="reveal-on-scroll">Cloud Knowledge Challenge</h2>
+                <div class="quiz-container reveal-on-scroll">
+                    <div id="quiz-start">
+                        <p>Test your knowledge with 10 random questions from our pool of 100.</p>
+                        <button id="start-quiz-btn" class="btn-primary">Start Challenge</button>
+                    </div>
+                    <div id="quiz-questions" class="hidden">
+                        <div class="question-card">
+                            <h3 id="question-text">Question 1</h3>
+                            <div class="options-grid" id="options-container">
+                                <!-- Options injected by JS -->
+                            </div>
+                        </div>
+                        <div class="quiz-progress">
+                            <div class="progress-bar" id="quiz-progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="quiz-result" class="hidden">
+                        <h3>You are: <span id="persona-result" class="text-gradient">The Architect</span></h3>
+                        <p id="persona-desc">You build the foundations of the digital world.</p>
+                        <button id="restart-quiz-btn" class="btn-outline">Retake Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="resources" class="content-section">
+          <div class="container">
+            <h2 class="reveal-on-scroll">Curated Resources</h2>
+            <div class="resource-grid">
+              <div class="resource-card reveal-on-scroll" data-resource="cloud-strategy" style="transition-delay: 100ms; cursor: pointer;">
+                <div class="resource-icon">📄</div>
+                <div class="resource-content">
+                  <h3>State of Cloud Strategy</h3>
+                  <p>In-depth analysis of the current cloud landscape and strategic future predictions.</p>
+                  <span class="read-more">Read Report &rarr;</span>
+                </div>
+              </div>
+              <div class="resource-card reveal-on-scroll" data-resource="serverless" style="transition-delay: 200ms; cursor: pointer;">
+                <div class="resource-icon">🏗️</div>
+                <div class="resource-content">
+                  <h3>Serverless Patterns</h3>
+                  <p>Architectural blueprints for building scalable event-driven systems.</p>
+                  <span class="read-more">View Patterns &rarr;</span>
+                </div>
+              </div>
+              <div class="resource-card reveal-on-scroll" data-resource="edge-ai" style="transition-delay: 300ms; cursor: pointer;">
+                <div class="resource-icon">🧠</div>
+                <div class="resource-content">
+                  <h3>Edge AI Computing</h3>
+                  <p>Explore how machine learning models are being deployed on edge devices.</p>
+                  <span class="read-more">Explore Guide &rarr;</span>
+                </div>
+              </div>
+              <div class="resource-card reveal-on-scroll" data-resource="zero-trust" style="transition-delay: 400ms; cursor: pointer;">
+                <div class="resource-icon">🛡️</div>
+                <div class="resource-content">
+                  <h3>Zero Trust Security</h3>
+                  <p>A comprehensive framework for securing modern cloud infrastructure.</p>
+                  <span class="read-more">Learn More &rarr;</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <h3>
+                <img src="/logo.png" alt="CloudFuture Logo" class="logo-img" style="width: 30px; height: 30px; vertical-align: middle; margin-right: 8px;" />
+                Cloud<span class="highlight">Future</span>
+              </h3>
+              <p>Building the digital sky. Empowering the next generation of architects and developers.</p>
+            </div>
+            <div class="footer-links">
+              <h4>Explore</h4>
+              <a href="#trends">Trends</a>
+              <a href="#use-cases">Use Cases</a>
+              <a href="#tech">Tech Stack</a>
+              <a href="#quiz">Quiz</a>
+            </div>
+            <div class="footer-links">
+              <h4>Legal</h4>
+              <a href="/privacy.html">Privacy Policy</a>
+              <a href="/terms.html">Terms of Service</a>
+              <a href="/cookie-policy.html">Cookie Policy</a>
+            </div>
+            <div class="footer-newsletter">
+              <h4>Stay Updated</h4>
+              <p>Get the latest cloud insights delivered to your inbox.</p>
+              <form class="newsletter-form" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" aria-label="Subscribe">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+              </form>
+              <div class="footer-social">
+                <a href="#" class="social-link" aria-label="Twitter">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="GitHub">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="LinkedIn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; 2025 Future of Cloud Computing. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Modals -->
+      <div id="modal-overlay" class="modal-overlay hidden">
+        <div
+          class="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+        >
+          <button class="close-modal" aria-label="Close">&times;</button>
+          <h2 id="modal-title">Start Your Project</h2>
+          <p>Tell us about your vision.</p>
+          <form id="project-form">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" required />
+            </div>
+            <div class="form-group">
+              <label for="brief">Project Brief</label>
+              <textarea id="brief" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">Submit</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="repo-modal-overlay" class="modal-overlay hidden">
+        <div class="modal" role="dialog" aria-modal="true">
+          <button class="close-modal" aria-label="Close">&times;</button>
+          <h2>Repository</h2>
+          <p>The repository URL is not configured yet.</p>
+          <p>
+            To set it up, please clone the project and push to your git
+            provider.
+          </p>
+          <div class="code-block">
+            git init<br />
+            git add .<br />
+            git commit -m "Initial commit"<br />
+            git remote add origin &lt;your-url&gt;<br />
+            git push -u origin main
+          </div>
+        </div>
+      </div>
+
+      <!-- Resource Content Modal -->
+      <div id="resource-modal-overlay" class="modal-overlay hidden">
+        <div class="modal resource-modal-content" role="dialog" aria-modal="true">
+          <button class="close-modal" aria-label="Close">&times;</button>
+          <h2 id="resource-modal-title">Resource Title</h2>
+          <div id="resource-modal-body" class="resource-body">
+            <!-- Content injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div id="toast" class="toast hidden"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

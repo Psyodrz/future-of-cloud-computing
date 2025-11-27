@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms of Service - Future of Cloud Computing</title>
+    <link rel="stylesheet" href="/src/style.css">
+    <script>
+      (function () {
+        const root = document.documentElement;
+        const THEME_KEY = "site-theme";
+        const apply = (t) => root.setAttribute("data-theme", t);
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved) apply(saved);
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) apply("dark");
+        else apply("light");
+      })();
+    </script>
+    <style>
+        .legal-content { padding: 8rem 0; max-width: 800px; margin: 0 auto; }
+        .legal-content h1 { font-size: 3rem; margin-bottom: 2rem; }
+        .legal-content h2 { font-size: 1.8rem; margin-top: 2rem; margin-bottom: 1rem; color: var(--text); }
+        .legal-content p { margin-bottom: 1rem; line-height: 1.8; color: var(--muted); }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--electric-blue); font-weight: 600; margin-bottom: 2rem; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <nav class="navbar">
+        <a href="/" class="logo">Cloud<span class="highlight">Future</span></a>
+      </nav>
+
+      <main>
+        <section class="legal-content">
+            <div class="container">
+                <a href="/" class="back-link">&larr; Back to Home</a>
+                <h1>Terms of Service</h1>
+                <p>Last updated: November 27, 2025</p>
+
+                <h2>1. Acceptance of Terms</h2>
+                <p>By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement. In addition, when using these particular services, you shall be subject to any posted guidelines or rules applicable to such services.</p>
+
+                <h2>2. Use License</h2>
+                <p>Permission is granted to temporarily download one copy of the materials (information or software) on CloudFuture's website for personal, non-commercial transitory viewing only.</p>
+
+                <h2>3. Disclaimer</h2>
+                <p>The materials on CloudFuture's website are provided on an 'as is' basis. CloudFuture makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
+
+                <h2>4. Limitations</h2>
+                <p>In no event shall CloudFuture or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on CloudFuture's website.</p>
+
+                <h2>5. Governing Law</h2>
+                <p>These terms and conditions are governed by and construed in accordance with the laws of the State and you irrevocably submit to the exclusive jurisdiction of the courts in that State or location.</p>
+            </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Future of Cloud Computing. All rights reserved.</p>
+            </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
