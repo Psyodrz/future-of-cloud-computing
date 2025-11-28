@@ -49,6 +49,8 @@
   </head>
   <body>
     <div id="app">
+      <div id="three-container"></div>
+      
       <!-- Creative Sidebar (Hidden by default) -->
       <aside id="sidebar" class="sidebar">
         <div class="sidebar-header">
@@ -187,14 +189,13 @@
                 </div>
             </div>
             <div class="hero-visual reveal-on-scroll" style="transition-delay: 200ms;">
-                <!-- Replaced CSS Cloud with Three.js Container -->
-                <div id="three-container" class="three-container"></div>
+                <!-- Visual replaced by global 3D background -->
             </div>
         </section>
 
         <section id="about" class="about-section reveal-on-scroll">
             <div class="container">
-                <h2>About the Future</h2>
+                <h2 class="hacker-text" data-value="About the Future">About the Future</h2>
                 <p>Cloud computing is evolving beyond simple storage and compute. It is becoming the fabric of reality, weaving together Edge AI, Quantum Computing, and Serverless architectures to create a seamless digital experience.</p>
             </div>
         </section>
@@ -202,7 +203,7 @@
         <!-- New Section: Cloud Simulator -->
         <section id="simulator" class="content-section">
             <div class="container">
-                <h2 class="reveal-on-scroll">Cloud Cost Simulator</h2>
+                <h2 class="reveal-on-scroll hacker-text" data-value="Cloud Cost Simulator">Cloud Cost Simulator</h2>
                 <div class="simulator-card reveal-on-scroll">
                     <div class="sim-controls">
                         <div class="control-group">
@@ -243,7 +244,7 @@
         <!-- New Section: Live Terminal -->
         <section id="live-feed" class="content-section alt-bg">
             <div class="container">
-                <h2 class="reveal-on-scroll">Live System Status</h2>
+                <h2 class="reveal-on-scroll hacker-text" data-value="Live System Status">Live System Status</h2>
                 <div class="terminal-window reveal-on-scroll">
                     <div class="terminal-header">
                         <div class="dots">
@@ -264,7 +265,7 @@
 
         <section id="trends" class="content-section">
             <div class="container">
-                <h2 class="reveal-on-scroll">Key Trends</h2>
+                <h2 class="reveal-on-scroll hacker-text" data-value="Key Trends">Key Trends</h2>
                 <div class="card-grid">
                     <div class="card reveal-on-scroll" style="transition-delay: 100ms;">
                         <div class="card-icon">⚡</div>
@@ -287,22 +288,78 @@
 
         <section id="use-cases" class="content-section alt-bg">
             <div class="container">
-                <h2 class="reveal-on-scroll">Use Cases</h2>
+                <h2 class="reveal-on-scroll hacker-text" data-value="Use Cases">Use Cases</h2>
                 <div class="card-grid">
                     <div class="card project-card reveal-on-scroll" style="transition-delay: 100ms;">
-                        <h3>Smart Cities</h3>
-                        <p>Interconnected IoT grids managed by distributed cloud nodes.</p>
-                        <button class="btn-text">Learn more &rarr;</button>
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <h3>Smart Cities</h3>
+                                <p>Interconnected IoT grids managed by distributed cloud nodes.</p>
+                                <button class="btn-text learn-more-btn">Learn more &rarr;</button>
+                            </div>
+                            <div class="card-back">
+                                <h3>Smart Infrastructure</h3>
+                                <p>Real-time traffic management, energy grid optimization, and public safety monitoring powered by edge computing.</p>
+                                <button class="btn-text btn-back">&larr; Back</button>
+                            </div>
+                        </div>
                     </div>
                     <div class="card project-card reveal-on-scroll" style="transition-delay: 200ms;">
-                        <h3>Telemedicine</h3>
-                        <p>Real-time remote surgery powered by 5G and Edge Cloud.</p>
-                        <button class="btn-text">Learn more &rarr;</button>
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <h3>Telemedicine</h3>
+                                <p>Real-time remote surgery powered by 5G and Edge Cloud.</p>
+                                <button class="btn-text learn-more-btn">Learn more &rarr;</button>
+                            </div>
+                            <div class="card-back">
+                                <h3>Remote Surgery</h3>
+                                <p>Haptic feedback systems and sub-millisecond latency allow surgeons to operate from anywhere in the world.</p>
+                                <button class="btn-text btn-back">&larr; Back</button>
+                            </div>
+                        </div>
                     </div>
                     <div class="card project-card reveal-on-scroll" style="transition-delay: 300ms;">
-                        <h3>Immersive Gaming</h3>
-                        <p>Cloud-rendered metaverses accessible from any device.</p>
-                        <button class="btn-text">Learn more &rarr;</button>
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <h3>Immersive Gaming</h3>
+                                <p>Cloud-rendered metaverses accessible from any device.</p>
+                                <button class="btn-text learn-more-btn">Learn more &rarr;</button>
+                            </div>
+                            <div class="card-back">
+                                <h3>Cloud Gaming</h3>
+                                <p>Ray-traced graphics rendered on server farms and streamed instantly to mobile devices and VR headsets.</p>
+                                <button class="btn-text btn-back">&larr; Back</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: Quantum Horizon -->
+        <section id="quantum" class="content-section">
+            <div class="container">
+                <div class="quantum-layout">
+                    <div class="quantum-content reveal-on-scroll">
+                        <span class="badge">The Next Frontier</span>
+                        <h2 class="hacker-text" data-value="Quantum Supremacy">Quantum Supremacy</h2>
+                        <p>Harnessing the power of qubits to solve computational problems in seconds that would take traditional supercomputers millennia. The quantum cloud is not just faster; it's a new dimension of processing.</p>
+                        <ul class="feature-list">
+                            <li><span>01</span> Superposition & Entanglement</li>
+                            <li><span>02</span> Quantum Cryptography</li>
+                            <li><span>03</span> Molecular Simulation</li>
+                        </ul>
+                    </div>
+                    <div class="quantum-visual reveal-on-scroll" style="transition-delay: 200ms;">
+                        <div class="holo-card">
+                            <div class="holo-content">
+                                <h3>Q-Bit Core</h3>
+                                <div class="data-stream">
+                                    <span>10101</span><span>01010</span><span>11001</span>
+                                </div>
+                                <div class="status">Processing...</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -503,6 +560,6 @@
       <!-- Toast -->
       <div id="toast" class="toast hidden"></div>
     </div>
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
